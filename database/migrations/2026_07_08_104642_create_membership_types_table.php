@@ -11,10 +11,12 @@ return new class extends Migration
      *
      * @return void
      */
-    public function up()
+   public function up()
 {
-    Schema::table('gym_members', function (Blueprint $table) {
-        $table->string('image')->nullable()->change();
+    Schema::create('membership_types', function (Blueprint $table) {
+        $table->id();
+        $table->string('name');     
+        $table->timestamps();
     });
 }
     /**
@@ -24,8 +26,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('nullable_in_gym_members', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('membership_types');
     }
 };

@@ -13,13 +13,13 @@ return new class extends Migration
      */
    public function up()
 {
-    Schema::table('gym_members', function (Blueprint $table) {
-        $table->dropColumn('name');
-        $table->string('first_name');
-        $table->string('father_name');
-        $table->string('last_name');
+    Schema::create('member_statuses', function (Blueprint $table) {
+        $table->id();
+        $table->string('name'); // إضافة عمود الاسم (مثل: نشط، متوقف)
+        $table->timestamps();
     });
 }
+
     /**
      * Reverse the migrations.
      *
@@ -27,8 +27,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('gym_members', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('member_statuses');
     }
 };
